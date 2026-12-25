@@ -1,0 +1,8 @@
+:root{color-scheme:light dark;--bg:#f7f8fb;--card:#fff;--ink:#14213d;--line:#cdd5e5;--blue:#1d4ed8;--ok:#15803d;--no:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#101522;--card:#182033;--ink:#e8ecf6;--line:#34405c;--blue:#8fb0ff;--ok:#6ee7a0;--no:#fda4a4}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans Tamil',system-ui,sans-serif}
+header,main{max-width:860px;margin:auto;padding:14px}header{border-bottom:3px double var(--line)}header>button{font-size:24px;font-weight:800;border:0;background:none;padding:0}nav{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}button{cursor:pointer}button.main{border:2px solid var(--blue);color:var(--blue);font-weight:700}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}.opt.sel{border:2px solid var(--blue)}.opt.ok{border:2px solid var(--ok)}.opt.no{border:2px solid var(--no)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.nums button{width:44px;padding:6px}.nums .done{background:var(--blue);color:var(--card)}textarea{width:100%;min-height:260px}small{opacity:.75}
