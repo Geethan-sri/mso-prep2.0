@@ -18,7 +18,7 @@ document.getElementById('topic').onchange=e=>start(bank.filter(q=>q.mode==='prac
 document.getElementById('neg').onchange=e=>save('mso_neg',Math.max(0,+e.target.value||0))}
 function start(list,mock,queue=[]){if(!list.length)return alert('வினாக்கள் இல்லை');clearInterval(tick);list=[...list].sort((a,b)=>LV[a.level]-LV[b.level]);S={list,mock,queue,i:0,a:Array(list.length).fill(null),sent:Array(list.length).fill(false),end:0};
 if(mock){S.end=Date.now()+MIN[list[0].section]*6e4;tick=setInterval(timer,1000)}view='quiz';draw()}
-const mock=(s,q=[])=>start(bank.filter(x=>x.mode==='mock'&&x.section===s),true,q);
+const mock=(s,q=[])=>start(bank.filter(x=>x.mode==='mock'&&x.section===s).sort(()=>Math.random()-.5).slice(0,50),true,q);
 function timer(){const n=Math.max(0,Math.ceil((S.end-Date.now())/1000)),e=document.getElementById('time');if(e)e.textContent=`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;if(!n)finish()}
 function options(q,pick,show){return q.options.map((o,i)=>`<button class="opt ${show&&i===q.answer?'ok':show&&i===pick?'no':i===pick?'sel':''}" data-a="${i}" ${show?'disabled':''}>(${i+1}) ${esc(o)}${show&&i===q.answer?' ✓':show&&i===pick?' ✗':''}</button>`).join('')}
 const why=q=>`<p><b>விளக்கம்:</b> ${esc(q.explanation)}</p><p><b>எளிய முறை:</b> ${esc(q.method)}</p><small>${esc(q.source)}</small>`;
